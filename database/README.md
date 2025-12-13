@@ -21,7 +21,7 @@ You can use the `$DATABASE_TCP_PORT`  or `$DATABASE_PG_PORT` and the database UR
 The default username and password are both *sa*
 
 ## Connecting to the web console
-You can use the `$DATABASE_HTTP_PORT`  or `$DATABASE_PG_PORT` and the database URL in JDBC is `jdbc:h2:traderx` (This is because -baseDir is already set to ./_data) - NOTE you will have to change the default setting in the web console which often uses a home directory path. 
+You can use the `$DATABASE_WEB_PORT`  or `$DATABASE_PG_PORT` and the database URL in JDBC is `jdbc:h2:traderx` (This is because -baseDir is already set to ./_data) - NOTE you will have to change the default setting in the web console which often uses a home directory path. 
 
 The default username and password are both `sa`
 

@@ -13,7 +13,7 @@ By default this will run the application on localhost, port 18085, however the h
 | Environment Variable Name  | Default Value    |
 | -------------------------  | ---------------- |
 | REFERENCE_DATA_SERVICE_PORT| 18085             |
-| HOSTNAME                   | localhost        |
+| REFERENCE_DATA_HOSTNAME    | 0.0.0.0          |
 
 
 ## Installation

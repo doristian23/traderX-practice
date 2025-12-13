@@ -23,11 +23,11 @@ A simple application that exposes CRUD functionality over accounts
 
 The API documentation is available via swagger:
 
-`http://localhost:18088/api-docs`
+`http://localhost:18088/v3/api-docs`
 
 And via UI:
 
-`http://localhost:18088/swagger-ui.html`
+`http://localhost:18088/swagger-ui/index.html`
 
 It runs on port 18088 which can be changed via the
 

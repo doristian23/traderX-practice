@@ -25,11 +25,11 @@ A simple application that exposes lists of trades and positions by accountID to 
 
 The API documentation is available via swagger:
 
-`http://localhost:18090/api-docs`
+`http://localhost:18090/v3/api-docs`
 
 And via UI:
 
-`http://localhost:18090/swagger-ui.html`
+`http://localhost:18090/swagger-ui/index.html`
 
 It runs on port 18090 which can be changed via the
 

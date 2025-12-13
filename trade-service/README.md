@@ -25,17 +25,17 @@ Or you can also use command line arguments:
     
    $ gradlew bootRun --args='--TRADING_SERVICE_PORT=XXXX'
    
-The app by default runs on port `18092` and you can access the swagger on http://localhost:18092/swagger-ui.html
+The app by default runs on port `18092` and you can access the swagger on http://localhost:18092/swagger-ui/index.html
 
 # API documentation
 
 The API documentation is available via swagger:
 
-http://localhost:18092/api-docs
+http://localhost:18092/v3/api-docs
 
 And via UI:
 
-http://localhost:18092/swagger-ui.html
+http://localhost:18092/swagger-ui/index.html
 
 
 
