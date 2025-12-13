@@ -18,7 +18,7 @@ import finos.traderx.tradeprocessor.repository.*;
 
 @Service
 public class TradeService {
-	Logger log= LoggerFactory.getLogger(TradeService.class);
+	private static final Logger log = LoggerFactory.getLogger(TradeService.class);
 	@Autowired
 	TradeRepository tradeRepository;
 

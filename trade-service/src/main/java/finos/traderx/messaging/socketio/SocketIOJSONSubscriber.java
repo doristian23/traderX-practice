@@ -39,7 +39,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
     final JavaType envelopeType;
     final Class<T> objectType;
 
-    org.slf4j.Logger log = LoggerFactory.getLogger(this.getClass().getName());
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(SocketIOJSONSubscriber.class);
 
     boolean connected = false;
 
