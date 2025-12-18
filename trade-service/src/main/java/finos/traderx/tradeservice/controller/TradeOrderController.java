@@ -27,7 +27,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 @RequestMapping(value="/trade", produces = "application/json")
 public class TradeOrderController {
 
-	private static final Logger log = LoggerFactory.getLogger(TradeOrderController.class);
+	private static final Logger logger = LoggerFactory.getLogger(TradeOrderController.class);
 
 	@Autowired
 	private Publisher<TradeOrder> tradePublisher;
@@ -43,7 +43,7 @@ public class TradeOrderController {
 	@Operation(description = "Submit a new trade order")
 	@PostMapping("/")
 	public ResponseEntity<TradeOrder> createTradeOrder(@Parameter(description = "the intendeded trade order") @RequestBody TradeOrder tradeOrder) {
-		log.info("Called createTradeOrder");
+		logger.info("Called createTradeOrder");
 		
 		if (!validateTicker(tradeOrder.getSecurity())) 
 		{
@@ -56,7 +56,7 @@ public class TradeOrderController {
 		else
 		{
 			try{
-				log.info("Trade is valid. Submitting {}", tradeOrder);
+				logger.info("Trade is valid. Submitting {}", tradeOrder);
 				tradePublisher.publish("/trades",tradeOrder);
 				return  ResponseEntity.ok(tradeOrder);
 			}  catch (PubSubException e){
@@ -74,15 +74,15 @@ public class TradeOrderController {
 
 		try {
 			response = this.restTemplate.getForEntity(url, Security.class);
-			log.info("Validate ticker " + response.getBody().toString());
+			logger.info("Validate ticker " + response.getBody().toString());
 			return true;
 		}
 		catch (HttpClientErrorException ex) {
 			if (ex.getRawStatusCode() == 404) {
-				log.info(ticker + " not found in reference data service.");
+				logger.info(ticker + " not found in reference data service.");
 			}
 			else {
-				log.error(ex.getMessage());
+				logger.error(ex.getMessage());
 			}
 			return false;
 		}
@@ -99,15 +99,15 @@ public class TradeOrderController {
 		try 
 		{
 				response = this.restTemplate.getForEntity(url, Account.class);
-				log.info("Validate account " + response.getBody().toString());
+				logger.info("Validate account " + response.getBody().toString());
 				return true;
 		}
 		catch (HttpClientErrorException ex) {
 			if (ex.getRawStatusCode() == 404) {
-				log.info("Account" + id + " not found in account service.");				
+				logger.info("Account" + id + " not found in account service.");				
 			}
 			else {
-				log.error(ex.getMessage());
+				logger.error(ex.getMessage());
 			}
 			return false;
 		}

@@ -18,7 +18,7 @@ import finos.traderx.tradeprocessor.repository.*;
 
 @Service
 public class TradeService {
-	Logger log= LoggerFactory.getLogger(TradeService.class);
+	private static final Logger logger = LoggerFactory.getLogger(TradeService.class);
 	@Autowired
 	TradeRepository tradeRepository;
 
@@ -33,11 +33,11 @@ public class TradeService {
     private Publisher<Position> positionPublisher;
     
 	public TradeBookingResult processTrade(TradeOrder order) {
-		log.info("Trade order received : "+order);
+		logger.info("Trade order received : "+order);
         Trade t=new Trade();
         t.setAccountId(order.getAccountId());
 
-		log.info("Setting a random TradeID");
+		logger.info("Setting a random TradeID");
 		t.setId(UUID.randomUUID().toString());
 
 
@@ -48,9 +48,9 @@ public class TradeService {
         t.setQuantity(order.getQuantity());
 		t.setState(TradeState.New);
 		Position position=positionRepository.findByAccountIdAndSecurity(order.getAccountId(), order.getSecurity());
-		log.info("Position for "+order.getAccountId()+" "+order.getSecurity()+" is "+position);
+		logger.info("Position for "+order.getAccountId()+" "+order.getSecurity()+" is "+position);
 		if(position==null) {
-			log.info("Creating new position for "+order.getAccountId()+" "+order.getSecurity());
+			logger.info("Creating new position for "+order.getAccountId()+" "+order.getSecurity());
 			position=new Position();
 			position.setAccountId(order.getAccountId());
 			position.setSecurity(order.getSecurity());
@@ -58,7 +58,7 @@ public class TradeService {
 		}
 		int newQuantity=((order.getSide()==TradeSide.Buy)?1:-1)*t.getQuantity();
 		position.setQuantity(position.getQuantity()+newQuantity);
-		log.info("Trade {}",t);
+		logger.info("Trade {}",t);
 		tradeRepository.save(t);
 		positionRepository.save(position);
 		// Simulate the handling of this trade...
@@ -72,13 +72,13 @@ public class TradeService {
 		
 
 		TradeBookingResult result=new TradeBookingResult(t, position);
-		log.info("Trade Processing complete : "+result);
+		logger.info("Trade Processing complete : "+result);
 		try{
-			log.info("Publishing : "+result);
+			logger.info("Publishing : "+result);
 			tradePublisher.publish("/accounts/"+order.getAccountId()+"/trades", result.getTrade());
 			positionPublisher.publish("/accounts/"+order.getAccountId()+"/positions", result.getPosition());
 		} catch (PubSubException exc){
-			log.error("Error publishing trade "+order,exc);
+			logger.error("Error publishing trade "+order,exc);
 		}
 		
 		return result;	
