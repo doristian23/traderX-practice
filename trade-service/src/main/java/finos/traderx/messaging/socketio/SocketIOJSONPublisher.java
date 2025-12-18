@@ -29,7 +29,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
         return new IO.Options();
     }
 
-    org.slf4j.Logger log = LoggerFactory.getLogger(this.getClass().getName());
+    private static final org.slf4j.Logger logger = LoggerFactory.getLogger(SocketIOJSONPublisher.class);
 
     boolean connected = false;
 
@@ -66,7 +66,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
             SocketIOEnvelope<T> envelope = new SocketIOEnvelope<T>(topic, message);
             String msgString = objectMapper.writerFor(SocketIOEnvelope.class).writeValueAsString(envelope);
             JSONObject obj = new JSONObject(msgString);
-            log.debug("PUBLISH->" + obj);
+            logger.debug("PUBLISH->" + obj);
             socket.emit("publish", obj);
         } catch (Exception x) {
             x.printStackTrace();
@@ -102,7 +102,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
             @Override
             public void call(Object... args) {
                 SocketIOJSONPublisher.this.connected = true;
-                log.info("Socket Connected {}", args);
+                logger.info("Socket Connected {}", args);
             }
         });
 
@@ -110,7 +110,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
             @Override
             public void call(Object... args) {
                 SocketIOJSONPublisher.this.connected = false;
-                log.info("Socket Disconnected {}", args);
+                logger.info("Socket Disconnected {}", args);
             }
         });
 
@@ -118,7 +118,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
             @Override
             public void call(Object... args) {
                 SocketIOJSONPublisher.this.connected = false;
-                log.info("Connection Error {}", args);
+                logger.info("Connection Error {}", args);
             }
         });
         socket.connect();

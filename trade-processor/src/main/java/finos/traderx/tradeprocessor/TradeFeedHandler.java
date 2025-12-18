@@ -9,7 +9,7 @@ import finos.traderx.tradeprocessor.model.TradeOrder;
 import finos.traderx.tradeprocessor.service.TradeService;
 
 public class TradeFeedHandler extends SocketIOJSONSubscriber<TradeOrder> {
-    static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TradeFeedHandler.class);
+    private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(TradeFeedHandler.class);
 
     public TradeFeedHandler(){
         super(TradeOrder.class);
@@ -22,8 +22,8 @@ public class TradeFeedHandler extends SocketIOJSONSubscriber<TradeOrder> {
         try{
             tradeService.processTrade(order);
         } catch (Exception x){
-            log.error("Error processing trade order {} in envelope {}",order,envelope);
-            log.error("Error handling incoming trade order:",x);
+            logger.error("Error processing trade order {} in envelope {}",order,envelope);
+            logger.error("Error handling incoming trade order:",x);
         }
        
     }

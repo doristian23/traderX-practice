@@ -19,7 +19,7 @@ import finos.traderx.tradeprocessor.service.TradeService;
 @RequestMapping("/tradeservice")
 public class TradeServiceController {
 
-	private static final Logger log = LoggerFactory.getLogger(TradeServiceController.class);
+	private static final Logger logger = LoggerFactory.getLogger(TradeServiceController.class);
 
 	@Autowired
 	TradeService tradeService;

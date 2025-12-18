@@ -39,7 +39,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
     final JavaType envelopeType;
     final Class<T> objectType;
 
-    org.slf4j.Logger log = LoggerFactory.getLogger(this.getClass().getName());
+    private static final org.slf4j.Logger logger = LoggerFactory.getLogger(SocketIOJSONSubscriber.class);
 
     boolean connected = false;
 
@@ -65,7 +65,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
 
     @Override
     public void subscribe(String topic) throws PubSubException {
-        log.info("Subscribing to " + topic);
+        logger.info("Subscribing to " + topic);
         socket.emit("subscribe", topic);
     }
 
@@ -98,7 +98,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
             @Override
             public void call(Object... args) {
                 SocketIOJSONSubscriber.this.connected = true;
-                log.info("Socket Connected");
+                logger.info("Socket Connected");
             }
         });
 
@@ -106,7 +106,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
             @Override
             public void call(Object... args) {
                 SocketIOJSONSubscriber.this.connected = false;
-                log.info("Socket Disconnected");
+                logger.info("Socket Disconnected");
             }
         });
 
@@ -114,7 +114,7 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
             @Override
             public void call(Object... args) {
                 SocketIOJSONSubscriber.this.connected = false;
-                log.info("Connection Error");
+                logger.info("Connection Error");
             }
         });
 
@@ -123,20 +123,20 @@ public abstract class SocketIOJSONSubscriber<T> implements Subscriber<T>, Initia
             public void call(Object... args) {
                 try {
                     JSONObject json = (JSONObject) args[0]; 
-                    log.info("Raw Payload " + args[0].toString());
+                    logger.info("Raw Payload " + args[0].toString());
                     if(! objectType.getSimpleName().equals(json.get("type"))){
-                        log.info("System Message>>>>> " + args[0].toString());
+                        logger.info("System Message>>>>> " + args[0].toString());
                     } else {
                         SocketIOEnvelope<T> envelope = (SocketIOEnvelope<T>) objectMapper.readValue(json.toString(),  envelopeType);
-                        log.info("Incoming Payload: " + envelope.getPayload());
+                        logger.info("Incoming Payload: " + envelope.getPayload());
                         SocketIOJSONSubscriber.this.onMessage(envelope, envelope.getPayload());
                     }
 
                    
                 } catch (Exception x) {
-                    log.error("Threw exception while handling incoming message", x);
+                    logger.error("Threw exception while handling incoming message", x);
                 }
-                log.info("Connection Error");
+                logger.info("Connection Error");
             }
         });
         s.connect();
