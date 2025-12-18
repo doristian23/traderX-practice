@@ -29,7 +29,7 @@ public abstract class SocketIOJSONPublisher<T> implements Publisher<T>, Initiali
         return new IO.Options();
     }
 
-    private static final org.slf4j.Logger log = LoggerFactory.getLogger(SocketIOJSONPublisher.class);
+    org.slf4j.Logger log = LoggerFactory.getLogger(this.getClass().getName());
 
     boolean connected = false;
 
