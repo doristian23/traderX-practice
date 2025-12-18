@@ -30,7 +30,7 @@ import org.springframework.web.client.RestTemplate;
 @RequestMapping(value="/accountuser", produces="application/json")
 public class AccountUserController {
 
-	private static final Logger logger = LoggerFactory.getLogger(AccountUserController.class);
+	private static final Logger log = LoggerFactory.getLogger(AccountUserController.class);
 
 	private RestTemplate restTemplate = new RestTemplate();
 
@@ -72,15 +72,15 @@ public class AccountUserController {
 
 		try {
 			response = this.restTemplate.getForEntity(url, Person.class);
-			logger.info("Validaded person " + response.getBody().toString());
+			log.info("Validaded person " + response.getBody().toString());
 			return true;
 		}
 		catch (HttpClientErrorException ex) {
 			if (ex.getRawStatusCode() == 404) {
-				logger.info(username + " not found in People service.");
+				log.info(username + " not found in People service.");
 			}
 			else {
-				logger.error(ex.getMessage());
+				log.error(ex.getMessage());
 			}
 			return false;
 		}
